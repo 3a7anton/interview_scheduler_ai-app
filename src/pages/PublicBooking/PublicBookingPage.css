@@ -1,0 +1,519 @@
+/* PublicBookingPage.css */
+
+.public-booking-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #e0f2fe 100%);
+  padding: 2rem 1rem;
+}
+
+.public-booking-page__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 16rem;
+}
+
+.public-booking-page__loading-spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 4px solid #2563eb;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.public-booking-page__container {
+  max-width: 4xl;
+  margin: 0 auto;
+}
+
+/* Header Section */
+.public-booking-page__header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.public-booking-page__title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.public-booking-page__subtitle {
+  font-size: 1.25rem;
+  color: #6b7280;
+  font-weight: 300;
+}
+
+/* Steps Navigation */
+.public-booking-page__steps {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 3rem;
+  gap: 1rem;
+}
+
+.public-booking-page__step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.public-booking-page__step--active {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+}
+
+.public-booking-page__step--inactive {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.public-booking-page__step--completed {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+}
+
+.public-booking-page__step-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Main Content Card */
+.public-booking-page__card {
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+/* Date Selection */
+.public-booking-page__date-section {
+  padding: 2rem;
+}
+
+.public-booking-page__week-navigation {
+  display: flex;
+  justify-content: between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.public-booking-page__nav-btn {
+  padding: 0.75rem;
+  border: none;
+  border-radius: 0.75rem;
+  background: #f3f4f6;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.public-booking-page__nav-btn:hover {
+  background: #e5e7eb;
+  transform: translateY(-1px);
+}
+
+.public-booking-page__nav-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.public-booking-page__nav-btn:disabled:hover {
+  transform: none;
+}
+
+.public-booking-page__week-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.public-booking-page__days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+
+.public-booking-page__day-card {
+  padding: 1rem;
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #f9fafb;
+}
+
+.public-booking-page__day-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.public-booking-page__day-card--selected {
+  border-color: #2563eb;
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+}
+
+.public-booking-page__day-card--unavailable {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.public-booking-page__day-card--unavailable:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.public-booking-page__day-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+}
+
+.public-booking-page__day-number {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.public-booking-page__day-card--selected .public-booking-page__day-name,
+.public-booking-page__day-card--selected .public-booking-page__day-number {
+  color: #2563eb;
+}
+
+/* Time Selection */
+.public-booking-page__time-section {
+  padding: 2rem;
+}
+
+.public-booking-page__time-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.75rem;
+}
+
+.public-booking-page__time-slot {
+  padding: 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 0.75rem;
+  text-align: center;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  background: white;
+}
+
+.public-booking-page__time-slot:hover {
+  border-color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.public-booking-page__time-slot--selected {
+  border-color: #2563eb;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+}
+
+.public-booking-page__time-slot--unavailable {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: #f9fafb;
+}
+
+.public-booking-page__time-slot--unavailable:hover {
+  border-color: #e5e7eb;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Form Section */
+.public-booking-page__form-section {
+  padding: 2rem;
+}
+
+.public-booking-page__form-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.public-booking-page__form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.public-booking-page__form-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.public-booking-page__form-label-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #2563eb;
+}
+
+.public-booking-page__form-input {
+  padding: 0.75rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.public-booking-page__form-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.public-booking-page__form-textarea {
+  min-height: 4rem;
+  resize: vertical;
+}
+
+/* Navigation Buttons */
+.public-booking-page__navigation {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.5rem 2rem;
+  border-top: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.public-booking-page__nav-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.public-booking-page__nav-button--back {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.public-booking-page__nav-button--back:hover {
+  background: #e5e7eb;
+  transform: translateY(-1px);
+}
+
+.public-booking-page__nav-button--next {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+}
+
+.public-booking-page__nav-button--next:hover {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  transform: translateY(-1px);
+}
+
+.public-booking-page__nav-button--next:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.public-booking-page__nav-button--next:disabled:hover {
+  transform: none;
+}
+
+.public-booking-page__nav-button-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Confirmation Section */
+.public-booking-page__confirmation {
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.public-booking-page__confirmation-icon {
+  width: 5rem;
+  height: 5rem;
+  margin: 0 auto 2rem;
+  color: #10b981;
+  animation: float 3s ease-in-out infinite;
+}
+
+.public-booking-page__confirmation-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.public-booking-page__confirmation-subtitle {
+  font-size: 1.125rem;
+  color: #6b7280;
+  margin-bottom: 2rem;
+}
+
+.public-booking-page__confirmation-details {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border-radius: 1rem;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.public-booking-page__confirmation-detail {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.public-booking-page__confirmation-detail:last-child {
+  margin-bottom: 0;
+}
+
+.public-booking-page__confirmation-detail-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #2563eb;
+}
+
+.public-booking-page__confirmation-detail-text {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.public-booking-page__new-booking-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+  border: none;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.public-booking-page__new-booking-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  transform: translateY(-1px);
+}
+
+/* HR Info Section */
+.public-booking-page__hr-info {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  text-align: center;
+}
+
+.public-booking-page__hr-avatar {
+  width: 5rem;
+  height: 5rem;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+
+.public-booking-page__hr-avatar-icon {
+  width: 2rem;
+  height: 2rem;
+  color: white;
+}
+
+.public-booking-page__hr-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.public-booking-page__hr-title {
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.public-booking-page__hr-description {
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .public-booking-page {
+    padding: 1rem 0.5rem;
+  }
+  
+  .public-booking-page__title {
+    font-size: 2rem;
+  }
+  
+  .public-booking-page__steps {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .public-booking-page__days-grid {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.25rem;
+  }
+  
+  .public-booking-page__day-card {
+    padding: 0.5rem;
+  }
+  
+  .public-booking-page__time-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .public-booking-page__navigation {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .public-booking-page__nav-button {
+    justify-content: center;
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Hover Effects */
+.public-booking-page__card {
+  transition: all 0.3s ease;
+}
+
+.public-booking-page__card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}

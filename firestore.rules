@@ -1,0 +1,97 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users can read and update their own user document
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null 
+        && request.auth.uid == userId 
+        && validateUserData(request.resource.data);
+    }
+    
+    // Users can manage their own availability
+    match /availabilities/{availabilityId} {
+      allow read, write: if request.auth != null 
+        && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null 
+        && request.auth.uid == request.resource.data.userId
+        && validateAvailabilityData(request.resource.data);
+    }
+    
+    // Users can manage their own availability settings
+    match /availabilitySettings/{settingsId} {
+      allow read, write: if request.auth != null 
+        && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null 
+        && request.auth.uid == request.resource.data.userId
+        && validateAvailabilitySettingsData(request.resource.data);
+    }
+    
+    // Bookings can be read by interviewer or created by anyone (for public booking)
+    match /bookings/{bookingId} {
+      // HR users can read/write their bookings
+      allow read, write: if request.auth != null 
+        && request.auth.uid == resource.data.interviewerId;
+      
+      // Anyone can create a booking (for public booking page)
+      allow create: if validateBookingData(request.resource.data);
+      
+      // Allow reading bookings for candidates (by email matching)
+      allow read: if request.auth != null 
+        && request.auth.token.email == resource.data.candidateEmail;
+    }
+    
+    // Email templates - only HR users can manage
+    match /emailTemplates/{templateId} {
+      allow read, write: if request.auth != null 
+        && isHRUser(request.auth.uid);
+    }
+    
+    // Public booking pages - only HR users can manage
+    match /publicBookingPages/{pageId} {
+      allow read: if true; // Public read access
+      allow write: if request.auth != null 
+        && request.auth.uid == resource.data.userId
+        && isHRUser(request.auth.uid);
+    }
+    
+    // Validation functions
+    function validateUserData(data) {
+      return data.keys().hasAll(['email', 'name', 'role', 'timezone', 'createdAt', 'updatedAt'])
+        && data.role in ['hr', 'candidate', 'admin']
+        && data.email is string
+        && data.name is string
+        && data.timezone is string;
+    }
+    
+    function validateAvailabilityData(data) {
+      return data.keys().hasAll(['userId', 'date', 'startTime', 'endTime', 'isAvailable', 'createdAt', 'updatedAt'])
+        && data.userId is string
+        && data.startTime is string
+        && data.endTime is string
+        && data.isAvailable is bool;
+    }
+    
+    function validateAvailabilitySettingsData(data) {
+      return data.keys().hasAll(['userId', 'interviewDuration', 'maxInterviewsPerDay', 'workingHours', 'workingDays', 'timezone'])
+        && data.userId is string
+        && data.interviewDuration is number
+        && data.maxInterviewsPerDay is number
+        && data.workingDays is list
+        && data.timezone is string;
+    }
+    
+    function validateBookingData(data) {
+      return data.keys().hasAll(['availabilityId', 'interviewerId', 'candidateName', 'candidateEmail', 'scheduledDate', 'duration', 'status'])
+        && data.candidateName is string
+        && data.candidateEmail is string
+        && data.duration is number
+        && data.status in ['confirmed', 'pending', 'cancelled'];
+    }
+    
+    function isHRUser(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId)) 
+        && get(/databases/$(database)/documents/users/$(userId)).data.role == 'hr';
+    }
+  }
+}
